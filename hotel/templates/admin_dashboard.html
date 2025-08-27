@@ -1,0 +1,23 @@
+<h1>Admin Dashboard</h1>
+
+<h3>Bookings</h3>
+<p>Last 7 Days: {{ bookings_last_week }}</p>
+<p>Last 30 Days: {{ bookings_last_month }}</p>
+
+<h3>Top 5 Most Booked Hotels</h3>
+<ol>
+    {% for hotel in top_hotels %}
+        <li>{{ hotel.hotel__name }} – {{ hotel.bookings }} bookings</li>
+    {% endfor %}
+</ol>
+
+<h3>Top 5 Users with Most Bookings</h3>
+<ol>
+    {% for user in top_users %}
+        <li>{{ user.user__username }} – {{ user.bookings }} bookings</li>
+    {% endfor %}
+</ol>
+
+<h3>Sales</h3>
+<p>Current Month: ${{ current_month_sales }}</p>
+<p>Previous Month: ${{ previous_month_sales }}</p>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<h2>My Account</h2>
+<p>Username: {{ user.username }}</p>
+<p>Email: {{ user.email }}</p>
+<p>Balance: ${{ user.balance }}</p>
+
+<h3>My Bookings:</h3>
+<ul>
+    {% for booking in bookings %}
+        <li>{{ booking.hotel.name }} - {{ booking.booked_at }}</li>
+    {% empty %}
+        <li>No bookings yet.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'logout' %}">Logout</a>

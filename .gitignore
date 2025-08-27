@@ -1,0 +1,4 @@
+db.sqlite3
+hotel_env
+__pycache__
+.env

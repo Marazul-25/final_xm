@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ hotel.name }}</title>
+</head>
+<body>
+    <h2>Reviews</h2>
+{% for review in hotel.reviews.all %}
+    <p>
+        ⭐ {{ review.rating }} stars by {{ review.user.username }}<br>
+        {{ review.comment }}<br>
+        <small>{{ review.created_at }}</small><br>
+        {% if request.user == review.user %}
+            <a href="{% url 'edit_review' review.id %}">Edit</a> |
+            <a href="{% url 'delete_review' review.id %}">Delete</a>
+        {% endif %}
+    </p>
+    <hr>
+{% empty %}
+    <p>No reviews yet.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    {% if not hotel.reviews.filter(user=user).exists %}
+        <a href="{% url 'add_review' hotel.id %}">Leave a Review</a>
+    {% endif %}
+{% else %}
+    <p><a href="{% url 'login' %}">Login</a> to leave a review.</p>
+{% endif %}
+
+</body>
+</html>
