@@ -11,10 +11,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-(w#zy7bvn+x2a%1n8_g1usx+3e8gp@kybixhbck_@fs1lw7=+!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [".vercel.app", '127.0.0.1']
 
 # Application definition
 
@@ -57,7 +56,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'hotel_ms.wsgi.application'
+WSGI_APPLICATION = 'hotel_ms.wsgi.app'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 AUTH_USER_MODEL = "user.CustomUser"
 
